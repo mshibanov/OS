@@ -1,0 +1,23 @@
+name: onesignal-telegram-bot
+runtime: python
+version: 3.9
+
+build:
+  commands:
+    - pip install -r requirements.txt
+
+run:
+  command: gunicorn app:app --bind 0.0.0.0:$PORT --workers 2 --threads 2 --timeout 120
+
+resources:
+  memory: 512Mi
+  cpu: 0.5
+
+env:
+  - name: PORT
+    value: 5000
+
+healthcheck:
+  http:
+    path: /
+    port: 5000
